@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bina/Naa — Calon Wakil Ketua Kelompok 17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF6EC;
+    --cream-card:#FFFDF9;
+    --coral:#FF8FA0;
+    --coral-dark:#F16C82;
+    --sage:#9FC79A;
+    --sage-dark:#7FAE79;
+    --butter:#FFD873;
+    --plum:#4A2E3D;
+    --plum-soft:#6E5163;
+    --tape:#FFE8B0;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,143,160,0.10), transparent 45%),
+      radial-gradient(circle at 85% 30%, rgba(159,199,154,0.14), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(255,216,115,0.12), transparent 45%),
+      var(--cream);
+    color:var(--plum);
+    font-family:'Quicksand', sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{ font-family:'Baloo 2', sans-serif; }
+
+  .handwrite{ font-family:'Caveat', cursive; }
+
+  /* ---------- reduced motion respect ---------- */
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- doodle stickers (decorative, ambient float) ---------- */
+  .doodle{
+    position:absolute;
+    opacity:0.55;
+    animation:float 6s ease-in-out infinite;
+    pointer-events:none;
+    user-select:none;
+    z-index:0;
+  }
+  @keyframes float{
+    0%,100%{ transform:translateY(0) rotate(var(--r,0deg)); }
+    50%{ transform:translateY(-14px) rotate(var(--r,0deg)); }
+  }
+
+  /* ---------- top nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 6vw;
+    background:rgba(255,246,236,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:2px dashed rgba(74,46,61,0.15);
+  }
+  .nav-brand{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:1.1rem;
+    color:var(--plum);
+  }
+  .nav-brand span{ color:var(--coral-dark); }
+  .nav-cta{
+    background:var(--coral);
+    color:#fff;
+    border:none;
+    padding:9px 20px;
+    border-radius:999px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:0.9rem;
+    cursor:pointer;
+    box-shadow:0 4px 0 var(--coral-dark);
+    transition:transform .15s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-2px); }
+  .nav-cta:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--coral-dark); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 6vw 40px;
+  }
+  .eyebrow{
+    font-family:'Baloo 2', sans-serif;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    background:var(--sage);
+    color:#fff;
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:22px;
+    box-shadow:0 3px 0 var(--sage-dark);
+  }
+
+  /* polaroid frame — signature element used across the whole site */
+  .polaroid{
+    position:relative;
+    background:#fff;
+    padding:14px 14px 46px;
+    box-shadow:0 10px 24px rgba(74,46,61,0.18);
+    border-radius:3px;
+    display:inline-block;
+  }
+  .polaroid img{
+    display:block;
+    object-fit:cover;
+    background:linear-gradient(135deg, #f3e3e6, #e7f0e5);
+  }
+  .polaroid .cap{
+    position:absolute;
+    bottom:8px; left:0; right:0;
+    text-align:center;
+    font-family:'Caveat', cursive;
+    font-size:1.15rem;
+    color:var(--plum-soft);
+  }
+  .tape{
+    position:absolute;
+    width:70px; height:26px;
+    background:var(--tape);
+    opacity:0.85;
+    box-shadow:0 2px 4px rgba(0,0,0,0.08);
+  }
+  .tape.top{ top:-14px; left:50%; transform:translateX(-50%) rotate(-4deg); }
+
+  .hero-photo{
+    width:230px; height:280px;
+    transform:rotate(-4deg);
+    transition:transform .3s ease;
+    margin-bottom:28px;
+  }
+  .hero-photo:hover{ transform:rotate(0deg) scale(1.03); }
+  .hero-photo img{ width:100%; height:220px; }
+
+  .hero h1{
+    font-size:clamp(2.1rem, 5vw, 3.4rem);
+    font-weight:800;
+    line-height:1.15;
+    color:var(--plum);
+  }
+  .hero h1 .highlight{
+    color:var(--coral-dark);
+    position:relative;
+    white-space:nowrap;
+  }
+  .hero .nickname{
+    font-family:'Caveat', cursive;
+    font-size:1.5rem;
+    color:var(--sage-dark);
+    margin-top:6px;
+  }
+  .hero p.tagline{
+    max-width:520px;
+    margin:20px auto 30px;
+    font-size:1.05rem;
+    color:var(--plum-soft);
+    font-weight:500;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+  .btn-primary{
+    background:var(--coral);
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    border-radius:999px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow:0 5px 0 var(--coral-dark);
+    transition:transform .15s ease;
+    position:relative;
+  }
+  .btn-primary:hover{ transform:translateY(-3px); }
+  .btn-primary:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--coral-dark); }
+  .btn-ghost{
+    background:transparent;
+    border:2px solid var(--plum);
+    color:var(--plum);
+    padding:12px 26px;
+    border-radius:999px;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:600;
+    font-size:1rem;
+    cursor:pointer;
+  }
+
+  .scroll-hint{
+    margin-top:52px;
+    font-family:'Caveat', cursive;
+    font-size:1.1rem;
+    color:var(--plum-soft);
+    animation:bob 2s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+  /* ---------- section shell ---------- */
+  section{ position:relative; padding:90px 6vw; max-width:1100px; margin:0 auto; }
+  .section-tag{
+    font-family:'Caveat', cursive;
+    font-size:1.4rem;
+    color:var(--coral-dark);
+    margin-bottom:6px;
+  }
+  .section-title{
+    font-size:clamp(1.6rem, 3.4vw, 2.3rem);
+    font-weight:700;
+    margin-bottom:34px;
+    color:var(--plum);
+  }
+
+  /* reveal-on-scroll */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- intro ---------- */
+  .intro-wrap{
+    display:flex;
+    align-items:center;
+    gap:60px;
+    flex-wrap:wrap;
+  }
+  .intro-photo{ flex:0 0 auto; }
+  .intro-photo .polaroid{ width:250px; transform:rotate(3deg); }
+  .intro-photo .polaroid img{ width:100%; height:260px; }
+  .intro-text{ flex:1 1 320px; }
+  .intro-text p{ font-size:1.02rem; line-height:1.75; color:var(--plum-soft); margin-bottom:14px; }
+  .intro-text strong{ color:var(--plum); }
+
+  /* ---------- visi misi ---------- */
+  .vm-grid{ display:flex; flex-direction:column; gap:22px; }
+  .visi-card{
+    background:var(--cream-card);
+    border:2px dashed var(--sage);
+    border-radius:18px;
+    padding:26px 28px;
+    box-shadow:0 6px 0 rgba(159,199,154,0.35);
+  }
+  .visi-card h3{ font-size:1.15rem; color:var(--sage-dark); margin-bottom:10px; }
+  .visi-card p{ line-height:1.7; color:var(--plum-soft); font-weight:500; }
+
+  .misi-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:18px;
+  }
+  .misi-note{
+    background:var(--butter);
+    border-radius:4px;
+    padding:20px;
+    box-shadow:0 8px 16px rgba(74,46,61,0.12);
+    font-weight:600;
+    color:var(--plum);
+    position:relative;
+    transform:rotate(var(--rot, -2deg));
+    transition:transform .25s ease;
+  }
+  .misi-note:hover{ transform:rotate(0deg) translateY(-4px); }
+  .misi-note .num{
+    font-family:'Caveat', cursive;
+    font-size:1.5rem;
+    color:var(--coral-dark);
+    display:block;
+    margin-bottom:6px;
+  }
+
+  /* ---------- projects ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:40px 30px;
+  }
+  .proj-card{ text-align:center; }
+  .proj-card .polaroid{ width:100%; transform:rotate(var(--rot, -2deg)); }
+  .proj-card .polaroid img{ width:100%; height:190px; }
+  .proj-card:nth-child(2) .polaroid{ --rot:2deg; }
+  .proj-card:nth-child(3) .polaroid{ --rot:-1deg; }
+  .proj-card .polaroid:hover{ transform:rotate(0deg) scale(1.02); }
+  .proj-title{ margin-top:16px; font-weight:700; font-size:1.05rem; }
+  .proj-desc{ font-size:0.92rem; color:var(--plum-soft); margin-top:4px; line-height:1.55; }
+
+  /* ---------- footer CTA ---------- */
+  .footer-cta{
+    text-align:center;
+    background:linear-gradient(135deg, var(--coral), #ffb0bd);
+    border-radius:28px;
+    padding:60px 8vw;
+    margin:40px 6vw 60px;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .footer-cta h2{ font-size:clamp(1.6rem,4vw,2.2rem); margin-bottom:12px; }
+  .footer-cta p{ font-weight:600; opacity:0.95; margin-bottom:28px; }
+  .footer-cta .btn-primary{ background:#fff; color:var(--coral-dark); box-shadow:0 5px 0 rgba(255,255,255,0.5); }
+  .footer-cta .btn-primary:hover{ transform:translateY(-3px); }
+
+  footer.credit{
+    text-align:center;
+    padding:24px;
+    font-family:'Caveat', cursive;
+    font-size:1.1rem;
+    color:var(--plum-soft);
+  }
+
+  @media (max-width:640px){
+    .intro-wrap{ flex-direction:column; text-align:center; }
+    .intro-photo .polaroid{ margin:0 auto; }
+    nav{ padding:14px 5vw; }
+  }
+
+  /* ---------- vote celebration: emoji burst ---------- */
+  .confetti-layer{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:200;
+    overflow:hidden;
+  }
+  .confetti-piece{
+    position:absolute;
+    top:0;
+    left:0;
+    font-size:1.6rem;
+    will-change:transform, opacity;
+    animation-name:confetti-fall;
+    animation-timing-function:cubic-bezier(.25,.46,.45,.94);
+    animation-fill-mode:forwards;
+  }
+  @keyframes confetti-fall{
+    0%{ transform:translate(0,0) rotate(0deg) scale(0.6); opacity:0; }
+    10%{ opacity:1; }
+    100%{ transform:translate(var(--dx), var(--dy)) rotate(var(--rot-end)) scale(1); opacity:0; }
+  }
+
+  /* ---------- vote celebration: thank-you toast ---------- */
+  .thanks-toast{
+    position:fixed;
+    left:50%;
+    bottom:36px;
+    transform:translate(-50%, 24px);
+    background:var(--cream-card);
+    border:2px dashed var(--coral);
+    border-radius:20px;
+    padding:18px 26px;
+    box-shadow:0 12px 28px rgba(74,46,61,0.22);
+    text-align:center;
+    z-index:210;
+    opacity:0;
+    transition:opacity .35s ease, transform .35s ease;
+    max-width:min(360px, 84vw);
+  }
+  .thanks-toast.show{
+    opacity:1;
+    transform:translate(-50%, 0);
+  }
+  .thanks-toast .thanks-title{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--plum);
+    margin-bottom:4px;
+  }
+  .thanks-toast .thanks-body{
+    font-size:0.9rem;
+    color:var(--plum-soft);
+    font-weight:500;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .confetti-piece{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="nav-brand">bina<span>/naa</span> 🎀</div>
+  <button class="nav-cta" onclick="document.getElementById('vote').scrollIntoView()">Vote Aku</button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" style="padding-top:20px; padding-bottom:20px;">
+
+  <!-- doodle stickers, purely decorative -->
+  <div class="doodle" style="top:14%; left:8%; --r:-8deg; font-size:2.2rem;">🌸</div>
+  <div class="doodle" style="top:22%; right:10%; --r:10deg; font-size:1.8rem; animation-delay:1s;">✨</div>
+  <div class="doodle" style="bottom:18%; left:12%; --r:6deg; font-size:2rem; animation-delay:2s;">🍃</div>
+  <div class="doodle" style="bottom:10%; right:8%; --r:-10deg; font-size:1.9rem; animation-delay:0.5s;">💌</div>
+
+  <div class="eyebrow">PEMILIHAN WAKIL KETUA · KELOMPOK 17</div>
+
+  <!-- FOTO HERO — ganti src di bawah ini dengan foto kamu -->
+  <div class="hero-photo polaroid">
+    <div class="tape top"></div>
+    <img src="images/na.jpeg" alt="Foto Putri Sabrina Quraisyin (Bina/Naa)"
+         onerror="this.src='https://placehold.co/230x220/FFE8EC/4A2E3D?text=Foto+Bina'">
+    <div class="cap">hai, ini aku! 👋</div>
+  </div>
+
+  <h1>Putri Sabrina Quraisyin<br><span class="highlight">siap jadi Wakil Ketua</span></h1>
+  <div class="nickname">panggil aja Bina, atau Naa juga boleh 🤍</div>
+
+  <p class="tagline">Support penuh buat ketua, sat-set buat kelompok — biar misi Generasi Bebas Stunting 2026 kelompok 17 jalan mulus tanpa drama. ✨</p>
+
+  <div class="hero-ctas">
+    <button class="btn-primary" id="vote" onclick="celebrateVote(event)">🗳️ Vote Bina Sekarang</button>
+    <button class="btn-ghost" onclick="document.getElementById('tentang').scrollIntoView()">Kenalan Dulu</button>
+  </div>
+
+  <div class="scroll-hint">scroll dulu yuk, biar makin kenal ↓</div>
+</section>
+
+<!-- ============ INTRO / TENTANG ============ -->
+<section id="tentang" class="reveal">
+  <div class="section-tag">say hi 👋</div>
+  <h2 class="section-title">Kenalan Sama Aku Dulu Yuk</h2>
+
+  <div class="intro-wrap">
+    <div class="intro-photo">
+      <!-- FOTO INTRO — ganti src di bawah ini dengan foto kamu -->
+      <div class="polaroid">
+        <img src="images/naaaa.jpeg" alt="Foto perkenalan Bina/Naa"
+             onerror="this.src='https://placehold.co/250x260/E7F0E5/4A2E3D?text=Foto+Intro'">
+        <div class="cap">Bina, aka Naa 🍃</div>
+      </div>
+    </div>
+    <div class="intro-text">
+      <p>Haii Kelompok 17! Kenalin, aku <strong>Putri Sabrina Quraisyin</strong> — boleh panggil <strong>Bina</strong>, boleh juga <strong>Naa</strong>, dua-duanya bagus kok jadi bebas pilih aja 🤍</p>
+      <p>Di kesempatan ini aku maju sebagai calon <strong>Wakil Ketua Kelompok 17</strong>, salah satu bagian dari <strong>NOVO Club — Generasi Bebas Stunting 2026</strong>. Buat aku, jadi wakil ketua itu bukan cuma soal jabatan, tapi soal jadi partner yang bisa diandelin sama ketua dan seluruh anggota kelompok.</p>
+      <p>Aku tipe orang yang gercep, suka dengerin, dan gak segan turun tangan kalau ada yang perlu dibantu. Kalau kelompok ini adalah tim, aku pengen jadi orang yang bikin semuanya jalan lebih rapi & seru bareng-bareng. 🌱</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISI MISI ============ -->
+<section class="reveal">
+  <div class="section-tag">real talk 📌</div>
+  <h2 class="section-title">Visi &amp; Misi</h2>
+
+  <div class="vm-grid">
+    <div class="visi-card">
+      <h3>🌿 Visi</h3>
+      <p>Menjadi Wakil Ketua yang gak cuma nemenin di struktur organisasi, tapi bener-bener jadi partner solid buat ketua dan seluruh anggota — biar target <strong>Generasi Bebas Stunting 2026</strong> Kelompok 17 tercapai bareng-bareng, penuh kolaborasi dan tanpa drama.</p>
+    </div>
+
+    <div class="misi-list">
+      <div class="misi-note" style="--rot:-2deg;">
+        <span class="num">01 Misi</span>
+        Bantu koordinasi rapat & tugas biar semua on track, gak ada yang keteteran atau kelewat deadline.
+      </div>
+      <div class="misi-note" style="--rot:1.5deg;">
+        <span class="num">02 Misi</span>
+        Jadi jembatan komunikasi dua arah — kalau ada uneg-uneg dari anggota, langsung nyampe ke ketua, gak dipendem sendiri.
+      </div>
+      <div class="misi-note" style="--rot:-1deg;">
+        <span class="num">03 Misi</span>
+        Dorong ide-ide kreatif buat program edukasi stunting biar makin engaging, gak monoton, dan tetep fun diikutin.
+      </div>
+      <div class="misi-note" style="--rot:2deg;">
+        <span class="num">04 Misi</span>
+        Selalu available & responsif — karena wakil ketua yang susah dihubungin itu red flag banget. 🚩
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT / PENGALAMAN ============ -->
+<section class="reveal">
+  <div class="section-tag">portofolio kecil-kecilan 📎</div>
+  <h2 class="section-title">Project yang Pernah Aku Kerjain</h2>
+
+  <div class="proj-grid">
+
+    <!-- PROJECT 1 — ganti judul, deskripsi, dan src foto -->
+    <div class="proj-card">
+      <div class="polaroid" style="--rot:-2deg;">
+        <img src="images/PAI.jpeg" alt="Foto project 1"
+             onerror="this.src='https://placehold.co/300x190/FFE8EC/4A2E3D?text=Project+1'">
+        <div class="cap">project #1</div>
+      </div>
+      <div class="proj-title">Power BI Training & Mentoring</div>
+      <div class="proj-desc">Nemenin satu tim explore Power BI, dari data visualization sampai dashboard building. So happy, timku jadi yang first to finish! 🚀 ⭐</div>
+    </div>
+
+    <!-- PROJECT 2 — ganti judul, deskripsi, dan src foto -->
+    <div class="proj-card">
+      <div class="polaroid" style="--rot:2deg;">
+        <img src="images/BI.jpeg" alt="Foto project 2"
+             onerror="this.src='https://placehold.co/300x190/E7F0E5/4A2E3D?text=Project+2'">
+        <div class="cap">project #2</div>
+      </div>
+      <div class="proj-title">Community Service</div>
+      <div class="proj-desc">Sharing seru bareng adik-adik SMP tentang zakat biar makin paham dan nggak cuma sekadar tahu. 📚✨</div>
+    </div>
+
+    <!-- PROJECT 3 — ganti judul, deskripsi, dan src foto (boleh tambah <div class="proj-card"> baru kalau mau lebih dari 3) -->
+    <div class="proj-card">
+      <div class="polaroid" style="--rot:-1deg;">
+        <img src="images/pkn.png" alt="Foto project 3"
+             onerror="this.src='https://placehold.co/300x190/FFF3D0/4A2E3D?text=Project+3'">
+        <div class="cap">project #3</div>
+      </div>
+      <div class="proj-title">Team Collaboration</div>
+      <div class="proj-desc">Good teamwork, good vibes! 🤝 Edukasi anti-bullying ke siswa SD jadi makin seru lewat sesi sharing & Q&A. ✨</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER CTA ============ -->
+<div class="footer-cta reveal">
+  <h2>Yuk, Vote Bina! 🗳️</h2>
+  <p>Real talk, Kelompok 17 butuh partner yang solid buat ketua. Kalau kamu setuju, klik dan like postingan aku.🙌🏻</p>
+  <button class="btn-primary" onclick="celebrateVote(event)">Vote Bina Sekarang 💕</button>
+</div>
+
+<footer class="credit">dibikin dengan niat & scrapbook energy oleh Bina/Naa 🤍</footer>
+
+<!-- toast ucapan terima kasih -->
+<div class="thanks-toast" id="thanksToast">
+  <div class="thanks-title">Terimakasih banyak! 🤍</div>
+  <div class="thanks-body">Vote kamu berarti banget buat aku & Kelompok 17. Let's grow together! 🌱</div>
+</div>
+
+<script>
+  // Ganti nilai di bawah ini kalau kamu punya link vote/google form
+  const VOTE_LINK = "https://padlet.com/ridaluthfiana31/pilih-ketua-dan-wakil-tungwnnkblf0o6n6"; 
+
+  // emoji-emoji yang dipakai buat semburan pas vote diklik
+  const CONFETTI_EMOJIS = ["🎉","💖","🌸","✨","🍃","🎊","💕","⭐"];
+
+  function celebrateVote(e){
+    spawnConfetti(e.clientX, e.clientY);
+    showThanksToast();
+
+    // kalau VOTE_LINK udah diisi, buka linknya sedikit setelah animasi keliatan
+    if (VOTE_LINK){
+      setTimeout(() => window.open(VOTE_LINK, '_blank'), 600);
+    }
+  }
+
+  function spawnConfetti(originX, originY){
+    // fallback ke tengah layar kalau koordinat klik gak ada (misal trigger dari keyboard)
+    const x = originX || window.innerWidth / 2;
+    const y = originY || window.innerHeight / 2;
+
+    const layer = document.createElement('div');
+    layer.className = 'confetti-layer';
+    document.body.appendChild(layer);
+
+    const pieceCount = 26;
+    for (let i = 0; i < pieceCount; i++){
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.textContent = CONFETTI_EMOJIS[Math.floor(Math.random() * CONFETTI_EMOJIS.length)];
+
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 90 + Math.random() * 170;
+      const dx = Math.cos(angle) * distance;
+      const dy = Math.sin(angle) * distance - 60; // condong ke atas dikit biar kerasa "semburan"
+      const rotEnd = (Math.random() - 0.5) * 480;
+      const duration = 900 + Math.random() * 700;
+      const delay = Math.random() * 120;
+
+      piece.style.left = x + 'px';
+      piece.style.top = y + 'px';
+      piece.style.setProperty('--dx', dx + 'px');
+      piece.style.setProperty('--dy', dy + 'px');
+      piece.style.setProperty('--rot-end', rotEnd + 'deg');
+      piece.style.animationDuration = duration + 'ms';
+      piece.style.animationDelay = delay + 'ms';
+
+      layer.appendChild(piece);
+    }
+
+    setTimeout(() => layer.remove(), 1900);
+  }
+
+  let thanksTimer;
+  function showThanksToast(){
+    const toast = document.getElementById('thanksToast');
+    clearTimeout(thanksTimer);
+    toast.classList.add('show');
+    thanksTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+  // reveal-on-scroll, simple & lightweight
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
